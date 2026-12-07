@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Me.Stok — Pantau Stok, Tahu Sebelum Barang Habis</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand"><span>MS</span> Me.Stok</div>
+      <nav>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#katalog">Katalog Stok</a>
+        <a href="#harga">Paket Harga</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">Solusi Digital Warung Kopi, Kelontong & Distributor Minuman</div>
+    <h1>Pantau Stok, Tahu Sebelum Barang Habis</h1>
+    <p>
+      Tinggalkan pencatatan manual di buku yang rawan selisih dan kedaluwarsa. 
+      <strong>Me.Stok</strong> membantu pemilik warung kopi, toko kelontong, kedai kopi sachet rumahan, 
+      dan distributor kecil memantau katalog barang serta sisa stok secara langsung dan otomatis.
+    </p>
+    <button class="btn-primary" onclick="bukaModal()">Konsultasi / Pesan Sekarang</button>
+  </section>
+
+  <!-- 2. Features & Benefits Section -->
+  <section class="section" id="keunggulan">
+    <div class="section-title">
+      <h2>Keunggulan Utama Me.Stok</h2>
+      <p>Dirancang khusus untuk mencegah kerugian akibat stok kosong atau barang menumpuk hingga kedaluwarsa</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Otomatisasi Status Warna</h3>
+        <p>
+          Sistem langsung menandai kondisi setiap barang dengan indikator warna 
+          <strong>AMAN (Hijau)</strong>, <strong>HAMPIR HABIS (Kuning)</strong>, dan <strong>HABIS (Merah)</strong> 
+          tanpa perlu menghitung manual.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3>Banner Peringatan Instan</h3>
+        <p>
+          Perhitungan banner peringatan otomatis di bagian atas katalog sehingga Anda langsung tahu 
+          berapa item yang kritis dan harus segera di-restok hari itu juga.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⏱️</div>
+        <h3>Efisiensi Waktu Stock Opname</h3>
+        <p>
+          Katalog barang digital dilengkapi fitur pencarian dan filter kategori. 
+          Pengecekan stok gudang jauh lebih cepat, rapi, dan terhindar dari risiko barang kedaluwarsa.
+        </p>
+      </div>
+    </div>
+
+    <div class="mockup-box">
+      <div>
+        <strong>Pratinjau Indikator Otomatis Me.Stok:</strong>
+        <p class="mockup-desc">Ubah angka "Stok Saat Ini" pada tabel di bawah untuk mencoba simulasi secara langsung.</p>
+      </div>
+      <div class="mockup-pills">
+        <span class="badge status-aman">AMAN (Stok &ge; Min)</span>
+        <span class="badge status-hampir">HAMPIR HABIS (Stok &lt; Min)</span>
+        <span class="badge status-habis">HABIS (Stok = 0)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Katalog & Tabel Stok Barang -->
+  <section class="section section-katalog" id="katalog">
+    <div class="section-title">
+      <h2>Katalog & Simulasi Sistem Stok Barang</h2>
+      <p>Data katalog bahan baku, bahan tambahan, dan perlengkapan usaha</p>
+    </div>
+
+    <div class="alert-banner" id="warningBanner">
+      <span id="bannerText">Memuat ringkasan stok...</span>
+      <span class="banner-note">*Coba ubah angka stok di tabel untuk melihat perubahan otomatis</span>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Cari kode atau nama barang (contoh: Kopi, Tepung)..." onkeyup="renderTabel()" />
+      <select id="categoryFilter" onchange="renderTabel()">
+        <option value="Semua">Semua Kategori</option>
+        <option value="Bahan Baku">Bahan Baku</option>
+        <option value="Bahan tambahan">Bahan tambahan</option>
+        <option value="Perlengkapan">Perlengkapan</option>
+      </select>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Kode</th>
+            <th>Nama Barang</th>
+            <th>Kategori</th>
+            <th>Stok Saat Ini</th>
+            <th>Satuan</th>
+            <th>Stok Min.</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tabelBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. Pricing Section -->
+  <section class="section" id="harga">
+    <div class="section-title">
+      <h2>Investasi Cerdas untuk Usaha Anda</h2>
+      <p>Cegah potensi kerugian hingga Rp 1.500.000/bulan akibat stok kosong atau barang kedaluwarsa</p>
+    </div>
+
+    <div class="pricing-card">
+      <span class="pricing-tag">PAKET LENGKAP WEBSITE STOK</span>
+      <div class="price">Rp 1.275.000</div>
+      <div class="price-note">Sekali bayar + Bonus pelatihan input data barang</div>
+
+      <ul class="pricing-list">
+        <li>Website Katalog & Pelacak Stok Digital "Me.Stok"</li>
+        <li>Sistem Peringatan Otomatis (Aman, Hampir Habis, Habis)</li>
+        <li>Fitur Pencarian Cepat & Filter Kategori Barang</li>
+        <li>Gratis Pelatihan Input & Pengelolaan Data Barang</li>
+        <li>Tanpa Biaya Langganan Bulanan</li>
+      </ul>
+
+      <button class="btn-primary btn-full" onclick="bukaModal()">Konsultasi / Pesan Sekarang</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Me.Stok</strong> — Website Analisis Stok Barang & Katalog Digital UMKM</p>
+    <p class="footer-sub">Dikembangkan oleh Silvina Salsabila • Jurusan PPLG (Proyek Integrasi KIK)</p>
+  </footer>
+
+  <!-- 5. Modal CTA & Validasi Penjualan -->
+  <div class="modal-overlay" id="ctaModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="tutupModal()">&times;</button>
+      <h3 class="modal-title">Konsultasi & Pemesanan Me.Stok</h3>
+      <p class="modal-desc">
+        Isi data usaha Anda di bawah ini untuk memesan paket <strong>Rp 1.275.000</strong> atau konsultasi gratis.
+      </p>
+      <form onsubmit="kirimPesanan(event)">
+        <div class="form-group">
+          <label>Nama Pemilik / Usaha</label>
+          <input type="text" id="namaPemesan" required placeholder="Contoh: Warung Kopi Berkah" />
+        </div>
+        <div class="form-group">
+          <label>Jenis Usaha</label>
+          <select id="jenisUsaha">
+            <option>Warung Kopi / Kedai Kopi Sachet</option>
+            <option>Toko Kelontong</option>
+            <option>Distributor Kecil Bahan Minuman</option>
+            <option>UMKM Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nomor WhatsApp Aktif</label>
+          <input type="tel" id="noWa" required placeholder="Contoh: 081234567890" />
+        </div>
+        <button type="submit" class="btn-primary btn-full">Kirim Data & Lanjut ke WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
